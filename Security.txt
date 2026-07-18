@@ -1,0 +1,42 @@
+
+## SECURITY.md
+
+```markdown
+# Security Analysis and Implementation
+
+## Overview
+
+This document outlines the security considerations, implementations, and potential vulnerabilities in the Bookstore Database System project.
+
+## Implemented Security Measures
+
+### Authentication & Authorization
+- **Password Storage**: Passwords are hashed using bcrypt with appropriate cost factors
+- **Session Management**: PHP sessions with proper configuration for cookie security
+- **Role-Based Access Control (RBAC)**:
+  - Customer role: Limited to account management and ordering
+  - Administrator role: Full system access
+- **Login Protection**: Account lockout after failed attempts (implementation pending)
+
+### Input Validation & Sanitization
+- **SQL Injection Prevention**: 
+  - Prepared statements for all database queries
+  - Parameterized queries (PDO)
+  - Input validation on all user-supplied data
+- **Cross-Site Scripting (XSS) Prevention**:
+  - HTML entity encoding for output
+  - Content Security Policy headers (recommended)
+- **Data Validation**: Both client-side (JavaScript) and server-side (PHP) validation
+
+### Data Protection
+- **Secure Data Transmission**: HTTPS recommended for production
+- **Data Encryption**: Sensitive fields encrypted at rest (pending implementation)
+- **Access Control Lists**: Database-level permissions
+
+### Session Security
+php
+// Example session configuration
+ini_set('session.cookie_httponly', 1);
+ini_set('session.use_only_cookies', 1);
+ini_set('session.cookie_secure', 1); // HTTPS only
+ini_set('session.gc_maxlifetime', 3600); // 1 hour timeout
